@@ -1,8 +1,22 @@
-import { motion } from 'framer-motion';
+import { useRef } from 'react';
+import { motion, useScroll, useTransform } from 'framer-motion';
 
 export function Hero() {
+  const sectionRef = useRef<HTMLElement>(null);
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ['start start', 'end start'],
+  });
+
+  const modelY = useTransform(scrollYProgress, [0, 1], [0, 90]);
+  const modelScale = useTransform(scrollYProgress, [0, 1], [1, 1.12]);
+  const modelOpacity = useTransform(scrollYProgress, [0, 0.85], [1, 0.25]);
+
   return (
-    <section className="relative h-screen w-full flex items-center justify-center overflow-hidden bg-brand-dark perspective-1000">
+    <section
+      ref={sectionRef}
+      className="relative h-screen w-full flex items-center justify-center overflow-hidden bg-brand-dark perspective-1000"
+    >
       {/* Background Gradients */}
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(11,16,32,1)_0%,rgba(5,7,13,1)_100%)]" />
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-brand-copper/10 rounded-full blur-[120px] pointer-events-none" />
@@ -39,29 +53,30 @@ export function Hero() {
 
         {/* Hero 3D Model Presentation */}
         <motion.div
-          initial={{ opacity: 0, scale: 0.8, rotateY: -20 }}
+          initial={{ opacity: 0, scale: 0.85, rotateY: -16 }}
           animate={{ opacity: 1, scale: 1, rotateY: 0 }}
-          transition={{ duration: 1.5, ease: 'easeOut' }}
+          transition={{ duration: 1.3, ease: 'easeOut' }}
+          style={{ y: modelY, scale: modelScale, opacity: modelOpacity }}
           className="relative flex justify-center items-center h-[50vh] lg:h-[80vh] transform-style-3d"
         >
           <motion.div
-            animate={{ 
-              y: [-15, 15, -15],
-              rotateX: [5, -5, 5],
-              rotateY: [-5, 5, -5]
+            animate={{
+              y: [-12, 12, -12],
+              rotateX: [4, -4, 4],
+              rotateY: [-4, 4, -4],
             }}
             transition={{ duration: 6, repeat: Infinity, ease: 'easeInOut' }}
             className="w-full h-full relative flex items-center justify-center transform-style-3d"
           >
-            {/* The assembled "Model" built from the image */}
+            {/* Clean assembled flagship render */}
             <img
-              src="/exploded-parts.png"
+              src="/frames/headphone-assembled.png"
               alt="Sonara Flagship Headphone Model"
-              className="w-full h-full object-contain drop-shadow-[0_0_60px_rgba(195,117,80,0.25)]"
+              className="w-full h-full object-contain drop-shadow-[0_0_60px_rgba(195,117,80,0.28)] [mask-image:radial-gradient(ellipse_78%_80%_at_50%_50%,black_58%,transparent_100%)]"
               style={{ transform: 'translateZ(50px)' }}
             />
-            {/* Holographic scanning effect over the model */}
-            <div className="absolute inset-0 bg-gradient-to-b from-transparent via-brand-copper/20 to-transparent h-1/4 w-full animate-[scan_3s_ease-in-out_infinite] mix-blend-overlay" />
+            {/* Subtle holographic sweep */}
+            <div className="absolute inset-0 bg-gradient-to-b from-transparent via-brand-copper/15 to-transparent h-1/4 w-full animate-[scan_3.5s_ease-in-out_infinite] mix-blend-overlay pointer-events-none" />
           </motion.div>
         </motion.div>
       </div>

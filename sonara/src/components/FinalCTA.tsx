@@ -9,7 +9,7 @@ export function FinalCTA() {
       id: "sonara-one",
       name: "Sonara One",
       price: 499,
-      image: "/exploded-parts.png"
+      image: "/frames/headphone-assembled.png"
     });
   };
 
@@ -27,9 +27,9 @@ export function FinalCTA() {
           className="mb-12"
         >
           <img 
-            src="/exploded-parts.png" 
+            src="/frames/headphone-assembled.png" 
             alt="Sonara Headphone" 
-            className="w-64 h-64 md:w-96 md:h-96 mx-auto object-contain drop-shadow-[0_0_50px_rgba(195,117,80,0.3)] mb-12"
+            className="w-72 h-52 md:w-[440px] md:h-72 mx-auto object-contain drop-shadow-[0_0_50px_rgba(195,117,80,0.3)] mb-12 [mask-image:radial-gradient(ellipse_78%_80%_at_50%_50%,black_58%,transparent_100%)]"
           />
           <h2 className="text-6xl md:text-8xl font-black text-white tracking-tighter mb-6 leading-none">
             YOUR WORLD.<br />YOUR SOUND.

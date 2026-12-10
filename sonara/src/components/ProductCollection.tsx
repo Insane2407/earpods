@@ -1,5 +1,4 @@
-import { useRef } from 'react';
-import { motion, useScroll, useTransform } from 'framer-motion';
+import { motion } from 'framer-motion';
 import { useCart } from '../context/CartContext';
 
 const products = [
@@ -9,7 +8,7 @@ const products = [
     name: "Sonara One",
     desc: "Flagship over-ear headphone",
     price: 499,
-    image: "/exploded-parts.png"
+    image: "/frames/headphone-assembled.png"
   },
   {
     id: "sonara-buds",
@@ -58,7 +57,11 @@ export function ProductCollection() {
                     <img 
                       src={product.image} 
                       alt={product.name}
-                      className="w-full h-full object-contain drop-shadow-2xl mix-blend-screen"
+                      className={`w-full h-full object-contain drop-shadow-2xl ${
+                        product.id === 'sonara-one'
+                          ? '[mask-image:radial-gradient(ellipse_80%_82%_at_50%_50%,black_58%,transparent_100%)]'
+                          : 'mix-blend-screen'
+                      }`}
                     />
                   </motion.div>
                 </div>
