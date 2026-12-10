@@ -2,7 +2,6 @@ import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { X, Minus, Plus, ShoppingBag, CreditCard, CheckCircle } from 'lucide-react';
 import { useCart } from '../context/CartContext';
-import { cn } from '../lib/utils';
 
 export function OrderModal() {
   const { isCartOpen, setIsCartOpen, items, updateQuantity, totalPrice, clearCart } = useCart();
